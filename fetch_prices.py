@@ -15,7 +15,7 @@ import json
 import re
 import time
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -77,7 +77,7 @@ def main():
                 old[p["id"]] = p
         except Exception:
             pass
-    stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+    stamp = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     out_parts = []
     for prod in products:
         pid = prod["id"]
