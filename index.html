@@ -330,7 +330,7 @@ function loadRealData() {
       current: cur, platform: x.platform || "京东", shop: x.shop || "待确认", self: !!x.self,
       official_url: x.official_url || "", image: x.image || "", keyword: x.model,
       hist: hist, floor: hist.length ? Math.min.apply(null, hist.map(function (h) { return h.price; })) : cur,
-      real: true, stock: x.stock, original_price: x.original_price, fetch_ok: x.fetch_ok, note: x.note || ""
+      real: true, stock: x.stock, original_price: x.original_price, fetch_ok: x.fetch_ok, note: x.note || "", info: x.info || "", unit_price: x.unit_price, qty: x.qty || 1
     };
   });
   PARTS = JSON.parse(JSON.stringify(REAL_PARTS_BACKUP));
@@ -500,7 +500,7 @@ function render() {
       + '<div class="p-main">'
       + '<div class="p-model">' + esc(p.model) + '</div>'
       + '<div class="p-source"><span class="plat' + (p.self ? '' : ' third') + '">' + (p.self ? '京东自营' : '京东第三方') + '</span> ' + esc(p.shop) + ' · <a class="buy-link" href="' + (p.official_url || jdSearch(p.keyword)) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">去京东看商品 ↗</a></div>'
-      + '<div class="p-tags"><span class="rec ' + rec.cls + '">' + rec.label + '</span><span class="tag">心理价 ' + fmt(p.target) + '</span><span class="tag">底价 ' + fmt(p.floor) + '</span>' + (p.note ? '<span class="tag" style="background:#fef3c7;color:#92400e;">多规格 · 见详情</span>' : '') + '</div>'
+      + '<div class="p-tags"><span class="rec ' + rec.cls + '">' + rec.label + '</span><span class="tag">心理价 ' + fmt(p.target) + '</span><span class="tag">底价 ' + fmt(p.floor) + '</span>' + (p.note ? '<span class="tag" style="background:#fef3c7;color:#92400e;">多规格 · 见详情</span>' : '') + (p.info ? '<span class="tag">' + esc(p.info) + '</span>' : '') + '</div>'
       + '</div>'
       + '<div class="p-price"><div class="now">' + fmt(p.current) + '</div><div class="delta ' + dCls + '">' + arrow + ' ' + (p.note ? '规格待核对' : (d === 0 ? '持平' : (d < 0 ? '-' : '+') + fmt(Math.abs(d)) + '（' + (pct > 0 ? '+' : '') + pct.toFixed(1) + '%）')) + '</div></div>'
       + '<div class="p-chart">' + sparkSVG(p, 130, 40) + '<div class="chart-cap">' + (p.real && p.hist.length < 2 ? '记录起点 · 每 12 小时更新' : '近 14 天 · 绿虚线 = 底价') + '</div></div>'
@@ -542,6 +542,7 @@ function openDetail(id) {
   document.getElementById("m-title").textContent = p.model;
   document.getElementById("m-sub").textContent = p.cat + " · 平台：" + p.platform + (p.self ? "自营" : "第三方") + " · 店铺：" + p.shop;
   if (p.note) { document.getElementById("m-sub").innerHTML += '<br><span style="color:#92400e;">⚠ ' + esc(p.note) + '</span>'; }
+  if (p.info) { document.getElementById("m-sub").innerHTML += '<br><span style="color:#475569;">ℹ ' + esc(p.info) + '</span>'; }
   document.getElementById("m-img").src = thumbOf(p);
   document.getElementById("m-img").alt = p.cat + (p.image ? " 商品图" : " 示意图");
   document.getElementById("m-price").textContent = fmt(p.current);

@@ -87,7 +87,9 @@ def main():
         d = fetch_product(sku)
         history = list(prev.get("history") or [])
         if d:
-            price = d["price"]
+            unit_price = d["price"]
+            qty = int(prod.get("qty", 1) or 1)
+            price = round(unit_price * qty, 2)
             shop = d["shop"]
             is_self = ("京东自营" in shop) or ("自营" in shop and "旗舰店" in shop)
             if not history or abs(float(history[-1].get("price", 0)) - price) > 0.001 or history[-1].get("t") != stamp:
@@ -99,6 +101,9 @@ def main():
                 "cat": prod["cat"],
                 "model": prod["model"],
                 "note": prod.get("note", ""),
+                "info": prod.get("info", ""),
+                "unit_price": unit_price,
+                "qty": qty,
                 "base": prod["base"],
                 "target": prod.get("target", prod["base"]),
                 "current": price,
@@ -113,7 +118,7 @@ def main():
                 "history": history,
                 "fetch_ok": True,
             }
-            print("    -> ¥%.2f | %s%s" % (price, shop, "" if is_self else "（第三方）"))
+            print("    -> ¥%.2f%s | %s%s" % (price, ("（×%d 把，单把 ¥%.2f）" % (qty, unit_price)) if qty > 1 else "", shop, "" if is_self else "（第三方）"))
         elif prev:
             part = dict(prev)
             part["fetch_ok"] = False
