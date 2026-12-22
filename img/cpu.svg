@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+<g stroke="#f59e0b" stroke-width="2">
+<path d="M50 34 V24 M62 34 V24 M74 34 V24 M86 34 V24 M98 34 V24 M110 34 V24"/>
+<path d="M50 86 V96 M62 86 V96 M74 86 V96 M86 86 V96 M98 86 V96 M110 86 V96"/>
+<path d="M42 44 H32 M42 56 H32 M42 68 H32 M42 80 H32"/>
+<path d="M118 44 H128 M118 56 H128 M118 68 H128 M118 80 H128"/>
+</g>
+<rect x="42" y="30" width="76" height="60" rx="6" fill="#0f766e"/>
+<rect x="50" y="38" width="60" height="44" rx="4" fill="#134e4a"/>
+<rect x="56" y="44" width="48" height="32" rx="3" fill="#cbd5e1"/>
+<text x="80" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155" font-family="Arial, sans-serif">CPU</text>
+</svg>

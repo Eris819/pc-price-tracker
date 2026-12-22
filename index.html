@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>装机价格哨兵 · 电脑配件比价清单</title>
+<style>
+:root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f1f5f9; --blue:#2563eb; --green:#16a34a; --red:#dc2626; --amber:#d97706; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+header { background: #0f172a; color: #fff; padding: 22px 0 20px; }
+.hd-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+header h1 { margin: 0 0 6px; font-size: 24px; }
+header .sub { color: #94a3b8; font-size: 13px; }
+.hd-right { text-align: right; color: #cbd5e1; font-size: 13px; line-height: 1.8; }
+.pill-demo { display: inline-block; background: #fef3c7; color: #92400e; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: bold; }
+.summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0 16px; }
+.stat { background: #fff; border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(15,23,42,.06); }
+.stat .k { color: var(--muted); font-size: 13px; }
+.stat .v { font-size: 26px; font-weight: bold; margin-top: 4px; }
+.stat .s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.v-green { color: var(--green); } .v-red { color: var(--red); } .v-blue { color: var(--blue); }
+.toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; }
+.chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+.toolbar .hint { margin-left: auto; color: var(--muted); font-size: 12px; }
+.list { display: flex; flex-direction: column; gap: 12px; }
+.part { background: #fff; border-radius: 14px; padding: 14px 18px; box-shadow: 0 2px 10px rgba(15,23,42,.06); display: grid; grid-template-columns: 112px 1fr 175px 160px; gap: 14px; align-items: center; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; border-left: 4px solid transparent; }
+.part:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,.12); }
+.part.st-green { border-left-color: var(--green); }
+.part.st-red { border-left-color: var(--red); }
+.part.st-yellow { border-left-color: #f59e0b; }
+.p-cat { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 13px; color: #334155; font-weight: bold; }
+.p-cat .thumb { width: 88px; height: 64px; border-radius: 10px; background: #f8fafc; border: 1px solid #eef2f7; display: block; object-fit: contain; }
+.p-cat .cat-line { display: flex; align-items: center; gap: 6px; }
+.light { width: 14px; height: 14px; border-radius: 50%; flex: none; display: inline-block; }
+.light.green { background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.2), 0 0 12px #22c55e; animation: glow-g 1.8s ease-in-out infinite; }
+.light.red { background: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,.2), 0 0 12px #ef4444; animation: glow-r 1.8s ease-in-out infinite; }
+.light.yellow { background: #f59e0b; box-shadow: 0 0 0 4px rgba(245,158,11,.2); }
+@keyframes glow-g { 0%,100% { box-shadow: 0 0 0 3px rgba(34,197,94,.18), 0 0 8px #22c55e; } 50% { box-shadow: 0 0 0 6px rgba(34,197,94,.28), 0 0 18px #22c55e; } }
+@keyframes glow-r { 0%,100% { box-shadow: 0 0 0 3px rgba(239,68,68,.18), 0 0 8px #ef4444; } 50% { box-shadow: 0 0 0 6px rgba(239,68,68,.28), 0 0 18px #ef4444; } }
+.p-model { font-size: 16px; font-weight: bold; line-height: 1.4; }
+.p-source { font-size: 13px; color: #334155; margin-top: 5px; line-height: 1.6; }
+.plat { display: inline-block; background: #fee2e2; color: #b91c1c; border-radius: 5px; padding: 0 6px; font-size: 12px; font-weight: bold; }
+.plat.third { background: #e0e7ff; color: #3730a3; }
+.shop { color: #0f172a; }
+.buy-link { color: var(--blue); text-decoration: none; white-space: nowrap; }
+.buy-link:hover { text-decoration: underline; }
+.p-tags { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 12px; background: #f1f5f9; color: #475569; border-radius: 6px; padding: 2px 8px; }
+.rec { font-size: 12px; border-radius: 6px; padding: 2px 8px; font-weight: bold; }
+.rec-green { background: #dcfce7; color: #166534; }
+.rec-red { background: #fee2e2; color: #991b1b; }
+.rec-yellow { background: #fef3c7; color: #92400e; }
+.p-price { text-align: right; }
+.p-price .now { font-size: 24px; font-weight: bold; line-height: 1.2; }
+.p-price .delta { font-size: 12px; margin-top: 3px; font-weight: bold; }
+.delta.down { color: var(--green); } .delta.up { color: var(--red); } .delta.flat { color: var(--muted); }
+.p-chart { text-align: center; }
+.p-chart svg { display: block; margin: 0 auto; }
+.chart-cap { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+.section-title { font-size: 17px; font-weight: bold; margin: 26px 0 10px; display: flex; align-items: center; gap: 8px; }
+.bundle { background: #fff; border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(15,23,42,.06); }
+.b-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+.b-model { font-size: 15px; font-weight: bold; }
+.b-sub { color: #475569; font-size: 13px; margin-top: 4px; line-height: 1.7; }
+.b-result { font-size: 13px; font-weight: bold; border-radius: 8px; padding: 6px 12px; }
+.b-result.green { background: #dcfce7; color: #166534; }
+.b-result.red { background: #fee2e2; color: #991b1b; }
+.b-links { margin-top: 10px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+.b-links a { color: var(--blue); text-decoration: none; }
+footer { color: var(--muted); font-size: 12px; text-align: center; padding: 28px 16px 40px; line-height: 1.9; }
+/* modal */
+.modal-mask { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(15,23,42,.62); display: none; align-items: flex-start; justify-content: center; padding: 28px 14px; overflow-y: auto; z-index: 100; }
+.modal-mask.show { display: flex; }
+.modal { background: #fff; border-radius: 16px; max-width: 720px; width: 100%; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.3); padding: 22px 24px 24px; }
+.m-top { display: flex; gap: 14px; align-items: center; padding-right: 40px; }
+.m-img { width: 104px; height: 78px; border-radius: 12px; background: #f8fafc; border: 1px solid #eef2f7; object-fit: contain; flex: none; display: block; }
+.modal-close { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: none; border-radius: 50%; background: #f1f5f9; color: #334155; font-size: 22px; line-height: 36px; cursor: pointer; }
+.m-title { font-size: 20px; font-weight: bold; padding-right: 40px; line-height: 1.4; }
+.m-top .m-title { padding-right: 0; }
+.m-sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.m-price-row { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 8px; flex-wrap: wrap; }
+.m-price { font-size: 34px; font-weight: bold; }
+.m-chart { background: #f8fafc; border-radius: 10px; padding: 10px; margin: 10px 0 14px; }
+.m-chart svg { width: 100%; height: auto; display: block; }
+.m-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0 14px; }
+.btn { display: inline-block; border: none; border-radius: 8px; padding: 9px 14px; font-size: 14px; font-weight: bold; cursor: pointer; text-decoration: none; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-ghost { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; }
+.m-label { font-size: 13px; color: var(--muted); }
+.m-input { width: 110px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+table.hist { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 13px; }
+table.hist th, table.hist td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+table.hist th { color: var(--muted); font-weight: normal; background: #f8fafc; }
+table.hist a { color: var(--blue); text-decoration: none; }
+.m-textarea { width: 100%; min-height: 150px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-family: inherit; font-size: 13px; line-height: 1.7; resize: vertical; box-sizing: border-box; }
+@media (max-width: 880px) {
+.summary { grid-template-columns: repeat(2, 1fr); }
+.part { grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.p-cat { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+.p-cat .thumb { width: 56px; height: 42px; }
+.p-chart { text-align: left; }
+.p-chart svg { margin: 0; }
+.p-price { text-align: left; }
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap hd-row">
+<div>
+<h1>🖥️ 装机价格哨兵</h1>
+<div class="sub">电脑配件比价清单 · 每 12 小时抓取一次公开价格（08:00 / 20:00）</div>
+</div>
+<div class="hd-right">
+<div><span class="pill-demo" id="modeBadge">演示原型 · 价格与店铺为模拟数据</span></div>
+<div id="updated">上次更新：2026-12-19 20:00</div>
+</div>
+</div>
+</header>
+
+<div class="wrap">
+<div class="summary">
+<div class="stat"><div class="k">配置单基准总价</div><div class="v" id="s-base">—</div><div class="s" id="s-base-sub">共 8 项 · 你已敲定的价格</div></div>
+<div class="stat"><div class="k" id="s-now-k">当前最低总价（演示）</div><div class="v v-blue" id="s-now">—</div><div class="s">按各项当前最低价合计</div></div>
+<div class="stat"><div class="k">较配置单</div><div class="v" id="s-diff">—</div><div class="s" id="s-diff-sub">—</div></div>
+<div class="stat"><div class="k">今日信号</div><div class="v" id="s-light">—</div><div class="s" id="s-light-sub">—</div></div>
+</div>
+
+<div class="toolbar">
+<button class="chip active" id="chip-all" data-f="all" onclick="setFilter('all', this)">全部 8</button>
+<button class="chip" id="chip-green" data-f="green" onclick="setFilter('green', this)">🟢 绿灯</button>
+<button class="chip" id="chip-yellow" data-f="yellow" onclick="setFilter('yellow', this)">🟡 观望</button>
+<button class="chip" id="chip-red" data-f="red" onclick="setFilter('red', this)">🔴 红灯</button>
+<button class="btn btn-ghost" onclick="openImport()">🤖 识别配置单</button>
+<span class="hint" id="toolbarHint">点卡片看详情 · 点「去京东搜索」跳商品页</span>
+</div>
+
+<div class="list" id="list"></div>
+
+<div id="bundleSection"><div class="section-title" id="bundleTitle">🧮 板 U 套装 vs 分开买（演示）</div>
+<div class="bundle" id="bundle"></div></div>
+
+<footer id="footNote">
+卡片与详情中的图片为本地绘制的通用配件示意图（非具体商品实拍），P1 接入京东后将替换为真实商品主图。<br>当前页面是 P0 界面原型：所有当前价、历史曲线、店铺名均为演示数据，仅用于确认界面与交互；商品链接为京东搜索链接。<br>
+正式版：每 12 小时抓取京东公开价格，展示真实店铺名与商品链接；公开无登录价不含国补 / Plus 价 / 优惠券，最终以结算页为准。
+</footer>
+</div>
+
+<div id="modal" class="modal-mask" onclick="if (event.target === this) closeDetail()">
+<div class="modal">
+<button class="modal-close" onclick="closeDetail()">×</button>
+<div class="m-top">
+<img id="m-img" class="m-img" alt="">
+<div style="flex:1;min-width:0;">
+<div class="m-title" id="m-title"></div>
+<div class="m-sub" id="m-sub"></div>
+</div>
+</div>
+<div class="m-price-row"><div class="m-price" id="m-price"></div><div id="m-rec"></div></div>
+<div class="m-actions">
+<input class="m-input" id="m-target" type="number" step="0.01">
+<span class="m-label">心理价（改完自动重算红绿灯与合计）</span>
+<button class="btn btn-primary" onclick="saveTarget()">保存心理价</button>
+</div>
+<div class="m-chart"><div id="m-svg"></div></div>
+<div class="m-actions">
+<a class="btn btn-primary" id="m-link" target="_blank" rel="noopener">去京东看商品 ↗</a>
+<span class="m-label" id="m-shop"></span>
+</div>
+<div class="m-label" style="font-weight:bold;color:#334155;">最近价格记录（演示）</div>
+<table class="hist" id="m-hist"></table>
+</div>
+</div>
+
+<div id="importModal" class="modal-mask" onclick="if (event.target === this) closeImport()">
+<div class="modal">
+<button class="modal-close" onclick="closeImport()">×</button>
+<div class="m-title">🤖 识别配置单</div>
+<div class="m-sub">把配置单文字粘贴进来，自动识别配件类型、型号和价格并填入清单。</div>
+<div class="m-label" style="margin-top:14px;font-weight:bold;color:#334155;">配置单文字（每行一项：配件类型 型号 价格）</div>
+<textarea id="importText" class="m-textarea" placeholder="例如：&#10;CPU + 主板  i5-13400F + 技嘉 B760M GAMING AC DDR4  1329.16&#10;内存  金百达银爵 DDR4 3200 16G×2  1198.92&#10;显卡  耕升 RTX 5060 踏雪 OC 8G  3489.00"></textarea>
+
+<div class="m-actions">
+<button class="btn btn-primary" onclick="doImport()">解析并导入清单</button>
+<button class="btn btn-ghost" onclick="fillSampleImport()">填入示例</button>
+<button class="btn btn-ghost" onclick="restoreDefault()">恢复默认配置单</button>
+</div>
+<div id="importMsg" class="m-label"></div>
+</div>
+</div>
+<script src="prices.js"></script>
+<script>
+var NOW = new Date(2026, 11, 19, 20, 0, 0);
+var PARTS = [
+{ id:"cpu-mb", cat:"CPU + 主板", model:"i5-13400F + 技嘉 B760M GAMING AC DDR4", base:1329.16, current:1299.00, low:1289.00, high:1349.00, platform:"京东", shop:"技嘉京东自营旗舰店", self:true, keyword:"i5-13400F 技嘉 B760M GAMING AC DDR4 套装" },
+{ id:"ram", cat:"内存", model:"金百达银爵 DDR4 3200 16G×2", base:1198.92, current:1129.00, low:1119.00, high:1239.00, platform:"京东", shop:"金百达京东自营旗舰店", self:true, keyword:"金百达银爵 DDR4 3200 16G×2" },
+{ id:"gpu", cat:"显卡", model:"耕升 RTX 5060 踏雪 OC 8G", base:3489.00, current:3599.00, low:3429.00, high:3629.00, platform:"京东", shop:"耕升京东自营旗舰店", self:true, keyword:"耕升 RTX 5060 踏雪 OC 8G" },
+{ id:"ssd", cat:"固态", model:"宏碁掠夺者 GM7 1TB", base:826.00, current:799.00, low:789.00, high:849.00, platform:"京东", shop:"宏碁掠夺者京东自营旗舰店", self:true, keyword:"宏碁掠夺者 GM7 1TB" },
+{ id:"case", cat:"机箱", model:"先马平头哥 M9 LITE 白色（不带风扇）", base:139.00, current:139.00, low:129.00, high:149.00, platform:"京东", shop:"先马京东自营旗舰店", self:true, keyword:"先马 平头哥 M9 LITE 白色" },
+{ id:"psu", cat:"电源", model:"长城 X6 650W 金牌全模 ATX3.1", base:328.70, current:319.00, low:309.00, high:339.00, platform:"京东", shop:"长城京东自营旗舰店", self:true, keyword:"长城 X6 650W 金牌全模 ATX3.1" },
+{ id:"cooler", cat:"散热", model:"瓦尔基里 AQ125 WHITE 无光版", base:79.00, current:82.00, low:75.00, high:85.00, platform:"京东", shop:"瓦尔基里京东自营旗舰店", self:true, keyword:"瓦尔基里 AQ125 WHITE 无光版" },
+{ id:"fan", cat:"机箱风扇", model:"利民 TL-C12CW 白色 12cm ×5", base:69.30, current:67.90, low:65.00, high:72.00, platform:"京东", shop:"利民京东自营旗舰店", self:true, keyword:"利民 TL-C12CW 白色 12cm" }
+];
+var BUNDLE = {
+title:"i5-13400F + 技嘉 B760M GAMING AC DDR4",
+bundlePrice:1299.00, bundleShop:"技嘉京东自营旗舰店",
+cpuName:"i5-13400F 散片", cpuPrice:819.00, cpuShop:"京东第三方店",
+mbName:"技嘉 B760M GAMING AC DDR4", mbPrice:540.00, mbShop:"技嘉京东自营旗舰店",
+keyword:"i5-13400F 技嘉 B760M GAMING AC DDR4 套装"
+};
+var DEFAULT_PARTS = JSON.parse(JSON.stringify(PARTS));
+var USING_CUSTOM = false;
+var SEQ = 0;
+
+function resetChips() {
+  var chips = document.querySelectorAll(".chip");
+  for (var i = 0; i < chips.length; i++) chips[i].classList.toggle("active", chips[i].getAttribute("data-f") === "all");
+}
+function inferCat(model) {
+  var s = model || "";
+  if (/(i[3579]|ultra|r[3579])\s?-?\d{3,}.*(b\d{3}|z\d{3}|x\d{3}|h\d{3})/i.test(s) || /(b\d{3}|z\d{3}|x\d{3}|h\d{3}).*(i[3579]|r[3579])/i.test(s)) return "CPU + 主板";
+  if (/内存|DDR[345]/i.test(s) && !/主板|b\d{3}|z\d{3}/i.test(s)) return "内存";
+  if (/RTX|GTX|RX\s?\d|显卡/i.test(s)) return "显卡";
+  if (/固态|SSD|NVMe|M\.2|GM7|[124]TB|512G/i.test(s)) return "固态";
+  if (/机械硬盘|HDD/i.test(s)) return "机械硬盘";
+  if (/电源|PSU|金牌|全模|\d{3}W/i.test(s)) return "电源";
+  if (/散热器|风冷|水冷|AQ\d{3}|PA\d{3}|AX\d{3}/i.test(s)) return "散热";
+  if (/机箱|平头哥|海景房|LITE/i.test(s)) return "机箱";
+  if (/风扇|TL-C|ARGB/i.test(s)) return "机箱风扇";
+  if (/CPU|处理器|i[3579]-?\d{3,}|R[3579]\s?\d{3,}/i.test(s)) return "CPU";
+  if (/主板|B\d{3}|Z\d{3}|X\d{3}|H\d{3}/i.test(s)) return "主板";
+  return "配件";
+}
+function parseConfigText(text) {
+  var lines = String(text || "").split(/\r?\n/);
+  var out = [];
+  var prefixes = [["CPU + 主板", "CPU + 主板"], ["CPU＋主板", "CPU + 主板"], ["CPU+主板", "CPU + 主板"], ["板U套装", "CPU + 主板"], ["板U", "CPU + 主板"], ["机箱风扇", "机箱风扇"], ["机械硬盘", "机械硬盘"], ["机箱", "机箱"], ["内存", "内存"], ["显卡", "显卡"], ["固态", "固态"], ["电源", "电源"], ["散热", "散热"], ["CPU", "CPU"], ["主板", "主板"]];
+  for (var i = 0; i < lines.length; i++) {
+    var raw = lines[i].trim();
+    if (!raw) continue;
+    if (/^(合计|总计|总价|预算|配件\s+型号|序号)/.test(raw)) continue;
+    if (/合计|总计/.test(raw)) continue;
+    var s = raw.replace(/[|\t]/g, "  ").replace(/\s+/g, " ").trim();
+    var pm = s.match(/[¥￥]?\s*(\d{1,6}(?:\.\d{1,2})?)\s*元?\s*$/);
+    if (!pm) continue;
+    var price = parseFloat(pm[1]);
+    if (!(price > 0)) continue;
+    var rest = s.slice(0, pm.index).replace(/[¥￥:：,，]+$/g, "").trim();
+    if (!rest) continue;
+    rest = rest.replace(/^\d{1,2}[\.、\s]+(?=[^\d])/, "");
+    var rn = rest.replace(/\s*\+\s*/g, " + ");
+    var cat = "", model = "";
+    for (var k = 0; k < prefixes.length; k++) {
+      var pre = prefixes[k][0].replace(/\s*\+\s*/g, " + ");
+      if (rn.toUpperCase().indexOf(pre.toUpperCase()) === 0) {
+        var after = rn.slice(pre.length);
+        if (after === "" || /^[\s:：\-]/.test(after)) {
+          cat = prefixes[k][1];
+          model = after.replace(/^[\s:：\-]+/, "");
+          break;
+        }
+      }
+    }
+    if (!cat) { model = rest; cat = inferCat(model); }
+    if (!model) continue;
+    out.push({ cat: cat, model: model, price: price });
+  }
+  return out;
+}
+function makeItemFromParsed(p, idx) {
+  return {
+    id: "imp-" + (++SEQ) + "-" + (idx + 1),
+    cat: p.cat, model: p.model, base: p.price, current: p.price, target: p.price,
+    low: Math.round(p.price * 0.96 * 100) / 100, high: Math.round(p.price * 1.04 * 100) / 100,
+    platform: "京东", shop: "待绑定店铺", self: true, keyword: p.model
+  };
+}
+function openImport() {
+  document.getElementById("importMsg").textContent = "";
+  document.getElementById("importModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function closeImport() {
+  document.getElementById("importModal").classList.remove("show");
+  if (!document.getElementById("modal").classList.contains("show")) document.body.style.overflow = "";
+}
+function fillSampleImport() {
+  var lines = [];
+  for (var i = 0; i < DEFAULT_PARTS.length; i++) {
+    var p = DEFAULT_PARTS[i];
+    lines.push(p.cat + "  " + p.model + "  " + Number(p.base).toFixed(2));
+  }
+  document.getElementById("importText").value = lines.join("\n");
+}
+function doImport() {
+  var txt = document.getElementById("importText").value || "";
+  var parsed = parseConfigText(txt);
+  var msg = document.getElementById("importMsg");
+  if (!parsed.length) {
+    msg.style.color = "#dc2626";
+    msg.textContent = "没有识别到配件：请确认每行末尾有价格，例如「内存  金百达银爵 DDR4 3200 16G×2  1198.92」";
+    return;
+  }
+  PARTS = parsed.map(makeItemFromParsed);
+  USING_CUSTOM = true;
+  FILTER = "all";
+  resetChips();
+  initParts();
+  render();
+  closeImport();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+var REAL_MODE = false;
+var REAL_PARTS_BACKUP = null;
+function loadRealData() {
+  if (typeof PRICE_DATA === "undefined" || !PRICE_DATA || !PRICE_DATA.parts || !PRICE_DATA.parts.length) return;
+  REAL_MODE = true;
+  REAL_PARTS_BACKUP = PRICE_DATA.parts.map(function (x) {
+    var hist = [];
+    var hs = x.history || [];
+    for (var i = 0; i < hs.length; i++) {
+      hist.push({ date: String(hs[i].t || ""), price: Number(hs[i].price) });
+    }
+    var cur = (x.current === null || x.current === undefined) ? Number(x.base) : Number(x.current);
+    return {
+      id: x.id, cat: x.cat, model: x.model, base: Number(x.base), target: Number(x.target || x.base),
+      current: cur, platform: x.platform || "京东", shop: x.shop || "待确认", self: !!x.self,
+      official_url: x.official_url || "", image: x.image || "", keyword: x.model,
+      hist: hist, floor: hist.length ? Math.min.apply(null, hist.map(function (h) { return h.price; })) : cur,
+      real: true, stock: x.stock, original_price: x.original_price, fetch_ok: x.fetch_ok, note: x.note || ""
+    };
+  });
+  PARTS = JSON.parse(JSON.stringify(REAL_PARTS_BACKUP));
+  USING_CUSTOM = false;
+  var badge = document.getElementById("modeBadge");
+  if (badge) { badge.textContent = "真实数据 · 京东商品页公开价"; badge.style.background = "#dcfce7"; badge.style.color = "#166534"; }
+  var up = document.getElementById("updated");
+  if (up) up.textContent = "上次更新：" + (PRICE_DATA.updated_at || "");
+  var nk = document.getElementById("s-now-k"); if (nk) nk.textContent = "当前最低总价（京东公开价）";
+  var hintEl = document.getElementById("toolbarHint"); if (hintEl) hintEl.textContent = "点卡片看详情 · 点「去京东看商品」跳转商品页";
+  var bt = document.getElementById("bundleTitle"); if (bt) bt.textContent = "🧮 板 U 套装 vs 分开买";
+  var foot = document.getElementById("footNote");
+  if (foot) foot.innerHTML = "当前价格为京东商品详情页的未登录公开价，约每 12 小时抓取一次；京东偶尔会隐藏价格，抓取失败时沿用上一次记录。<br>价格不含国补 / Plus 价 / 优惠券，最终以结算页为准；商品图片来自京东商品页。";
+}
+function restoreDefault() {
+  PARTS = JSON.parse(JSON.stringify(REAL_MODE && REAL_PARTS_BACKUP ? REAL_PARTS_BACKUP : DEFAULT_PARTS));
+  USING_CUSTOM = false;
+  FILTER = "all";
+  resetChips();
+  initParts();
+  render();
+  closeImport();
+}
+var FILTER = "all";
+
+function jdSearch(kw) { return "https://search.jd.com/Search?keyword=" + encodeURIComponent(kw) + "&enc=utf-8"; }
+function imgOf(cat) {
+  var map = { "CPU + 主板": "cpu-mb", "CPU": "cpu", "主板": "mb", "内存": "ram", "显卡": "gpu", "固态": "ssd", "机械硬盘": "hdd", "机箱": "case", "电源": "psu", "散热": "cooler", "机箱风扇": "fan" };
+  return "img/" + (map[cat] || "default") + ".svg";
+}
+function thumbOf(p) { return p.image ? p.image : imgOf(p.cat); }
+function fmt(n) { return "¥" + Number(n).toFixed(2); }
+function fmtShort(n) { return "¥" + Number(n).toFixed(n % 1 === 0 ? 0 : 2); }
+function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+function fmtDate(d) { return (d.getMonth() + 1) + "/" + d.getDate(); }
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function seeded(seed) { var s = seed % 233280; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+function hashStr(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 233280; return h || 7; }
+function genHistory(p) {
+  var rnd = seeded(hashStr(p.id));
+  var n = 14, arr = [], i;
+  for (i = 0; i < n; i++) arr.push(0.5 + 0.32 * Math.sin(i * 1.05 + p.id.length) + (rnd() - 0.5) * 0.34);
+  var mn = Math.min.apply(null, arr), mx = Math.max.apply(null, arr);
+  for (i = 0; i < n; i++) arr[i] = p.low + (arr[i] - mn) / (mx - mn) * (p.high - p.low);
+  arr[n - 1] = p.current;
+  arr[Math.floor(n * 0.35)] = p.high;
+  arr[Math.floor(n * 0.72)] = p.low;
+  var out = [];
+  for (i = 0; i < n; i++) {
+    var d = new Date(NOW.getTime() - (n - 1 - i) * 86400000);
+    out.push({ date: fmtDate(d), price: Math.round(arr[i] * 100) / 100 });
+  }
+  return out;
+}
+function initParts() {
+  for (var i = 0; i < PARTS.length; i++) {
+    var p = PARTS[i];
+    if (p.base === undefined) p.base = 0;
+    if (p.target === undefined) p.target = p.base;
+    if (p.current === undefined) p.current = p.base;
+    if (p.low === undefined) p.low = Math.round(p.base * 0.96 * 100) / 100;
+    if (p.high === undefined) p.high = Math.round(p.base * 1.04 * 100) / 100;
+    if (!p.platform) p.platform = "京东";
+    if (!p.shop) p.shop = "待绑定店铺";
+    if (p.self === undefined) p.self = true;
+    if (!p.keyword) p.keyword = p.model;
+    if (!p.hist || !p.hist.length) { p.hist = genHistory(p); }
+    p.floor = Math.min.apply(null, p.hist.map(function (h) { return h.price; }));
+  }
+}
+function statusOf(p) {
+  if (p.note) return "yellow";
+  if (p.current < p.target * 0.99) return "green";
+  if (p.current > p.target * 1.02) return "red";
+  return "yellow";
+}
+function recOf(st, p) {
+  if (p && p.note) return { label: "需核对规格", cls: "rec-yellow" };
+  if (st === "green") return { label: "建议今日购买", cls: "rec-green" };
+  if (st === "red") return { label: "再等等", cls: "rec-red" };
+  return { label: "观望", cls: "rec-yellow" };
+}
+function colorOf(st) { return st === "green" ? "#16a34a" : (st === "red" ? "#dc2626" : "#d97706"); }
+
+function sparkSVG(p, w, h) {
+  var st = statusOf(p), col = colorOf(st);
+  var vals = p.hist.map(function (x) { return x.price; });
+  if (vals.length === 1) vals = [vals[0], vals[0]];
+  var mn = Math.min.apply(null, vals.concat([p.floor])), mx = Math.max.apply(null, vals);
+  if (mx === mn) { mn = mn - 1; mx = mx + 1; }
+  var padX = 6, padY = 6;
+  function X(i) { return padX + i * (w - padX * 2) / (vals.length - 1); }
+  function Y(v) { return h - padY - (v - mn) / (mx - mn) * (h - padY * 2); }
+  var pts = [];
+  for (var i = 0; i < vals.length; i++) pts.push(X(i).toFixed(1) + "," + Y(vals[i]).toFixed(1));
+  var fy = Y(p.floor).toFixed(1);
+  return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">'
+    + '<line x1="' + padX + '" y1="' + fy + '" x2="' + (w - padX) + '" y2="' + fy + '" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 3"/>'
+    + '<polyline fill="none" stroke="' + col + '" stroke-width="2" points="' + pts.join(" ") + '"/>'
+    + '<circle cx="' + X(vals.length - 1).toFixed(1) + '" cy="' + Y(vals[vals.length - 1]).toFixed(1) + '" r="3" fill="' + col + '"/>'
+    + '</svg>';
+}
+
+function bigSVG(p) {
+  var st = statusOf(p), col = colorOf(st);
+  var w = 640, h = 230, left = 56, right = 16, top = 18, bottom = 34;
+  var vals = p.hist.map(function (x) { return x.price; });
+  if (vals.length === 1) vals = [vals[0], vals[0]];
+  var mn = Math.min.apply(null, vals.concat([p.floor])), mx = Math.max.apply(null, vals);
+  var span = mx - mn || 1;
+  var lo = mn - span * 0.12, hi = mx + span * 0.12;
+  function X(i) { return left + i * (w - left - right) / (vals.length - 1); }
+  function Y(v) { return top + (hi - v) / (hi - lo) * (h - top - bottom); }
+  var pts = [];
+  for (var i = 0; i < vals.length; i++) pts.push(X(i).toFixed(1) + "," + Y(vals[i]).toFixed(1));
+  var fy = Y(p.floor).toFixed(1);
+  var g = "";
+  var steps = 3;
+  for (var k = 0; k <= steps; k++) {
+    var v = lo + (hi - lo) * k / steps;
+    var yy = Y(v).toFixed(1);
+    g += '<line x1="' + left + '" y1="' + yy + '" x2="' + (w - right) + '" y2="' + yy + '" stroke="#e2e8f0" stroke-width="1"/>';
+    g += '<text x="' + (left - 8) + '" y="' + (Number(yy) + 4) + '" text-anchor="end" font-size="11" fill="#94a3b8">' + fmtShort(v) + '</text>';
+  }
+  g += '<line x1="' + left + '" y1="' + fy + '" x2="' + (w - right) + '" y2="' + fy + '" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  g += '<text x="' + (w - right) + '" y="' + (Number(fy) - 6) + '" text-anchor="end" font-size="12" fill="#16a34a">历史底价 ' + fmt(p.floor) + '</text>';
+  g += '<polyline fill="none" stroke="' + col + '" stroke-width="2.5" points="' + pts.join(" ") + '"/>';
+  g += '<circle cx="' + X(vals.length - 1).toFixed(1) + '" cy="' + Y(vals[vals.length - 1]).toFixed(1) + '" r="4.5" fill="' + col + '"/>';
+  g += '<text x="' + X(vals.length - 1).toFixed(1) + '" y="' + (Y(vals[vals.length - 1]) - 10).toFixed(1) + '" text-anchor="end" font-size="12" font-weight="bold" fill="' + col + '">' + fmt(p.current) + '</text>';
+  g += '<text x="' + left + '" y="' + (h - 10) + '" font-size="11" fill="#94a3b8">' + p.hist[0].date + '</text>';
+  g += '<text x="' + (w - right) + '" y="' + (h - 10) + '" text-anchor="end" font-size="11" fill="#94a3b8">' + p.hist[p.hist.length - 1].date + ' 今天</text>';
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg">' + g + '</svg>';
+}
+
+function render() {
+  var baseTotal = 0, nowTotal = 0, cnt = { green: 0, yellow: 0, red: 0 };
+  for (var i = 0; i < PARTS.length; i++) { baseTotal += PARTS[i].base; nowTotal += PARTS[i].current; cnt[statusOf(PARTS[i])]++; }
+  document.getElementById("s-base").textContent = fmt(baseTotal);
+  document.getElementById("s-now").textContent = fmt(nowTotal);
+  var diff = nowTotal - baseTotal;
+  var dEl = document.getElementById("s-diff");
+  dEl.textContent = (diff <= 0 ? "-" : "+") + fmt(Math.abs(diff));
+  dEl.className = "v " + (diff < 0 ? "v-green" : (diff > 0 ? "v-red" : "v-blue"));
+  document.getElementById("s-diff-sub").textContent = diff <= 0 ? "比配置单便宜 " + Math.abs(diff / baseTotal * 100).toFixed(2) + "%" : "比配置单贵 " + (diff / baseTotal * 100).toFixed(2) + "%";
+  document.getElementById("s-light").innerHTML = '<span style="color:#16a34a">绿 ' + cnt.green + '</span> · <span style="color:#d97706">黄 ' + cnt.yellow + '</span> · <span style="color:#dc2626">红 ' + cnt.red + '</span>';
+  document.getElementById("s-light-sub").textContent = "绿灯即低于你的心理价（≥1%）";
+  document.getElementById("bundleSection").style.display = USING_CUSTOM ? "none" : "block";
+  document.getElementById("s-base-sub").textContent = "共 " + PARTS.length + " 项 · 你已敲定的价格";
+  document.getElementById("chip-all").textContent = "全部 " + PARTS.length;
+  document.getElementById("chip-green").textContent = "🟢 绿灯 " + cnt.green;
+  document.getElementById("chip-yellow").textContent = "🟡 观望 " + cnt.yellow;
+  document.getElementById("chip-red").textContent = "🔴 红灯 " + cnt.red;
+
+  var html = "";
+  for (var k = 0; k < PARTS.length; k++) {
+    var p = PARTS[k], st = statusOf(p);
+    if (FILTER !== "all" && st !== FILTER) continue;
+    var d = p.current - p.target;
+    var pct = d / p.target * 100;
+    var dCls = d < 0 ? "down" : (d > 0 ? "up" : "flat");
+    var arrow = d < 0 ? "▼" : (d > 0 ? "▲" : "＝");
+    if (p.note) { dCls = "flat"; arrow = "⚠"; }
+    var rec = recOf(st, p);
+    html += '<div class="part st-' + st + '" data-id="' + p.id + '" onclick="openDetail(\'' + p.id + '\')">'
+      + '<div class="p-cat"><img class="thumb" src="' + thumbOf(p) + '" alt="' + esc(p.cat) + (p.image ? ' 商品图' : ' 示意图') + '"><div class="cat-line"><span class="light ' + st + '"></span>' + esc(p.cat) + '</div></div>'
+      + '<div class="p-main">'
+      + '<div class="p-model">' + esc(p.model) + '</div>'
+      + '<div class="p-source"><span class="plat' + (p.self ? '' : ' third') + '">' + (p.self ? '京东自营' : '京东第三方') + '</span> ' + esc(p.shop) + ' · <a class="buy-link" href="' + (p.official_url || jdSearch(p.keyword)) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">去京东看商品 ↗</a></div>'
+      + '<div class="p-tags"><span class="rec ' + rec.cls + '">' + rec.label + '</span><span class="tag">心理价 ' + fmt(p.target) + '</span><span class="tag">底价 ' + fmt(p.floor) + '</span>' + (p.note ? '<span class="tag" style="background:#fef3c7;color:#92400e;">多规格 · 见详情</span>' : '') + '</div>'
+      + '</div>'
+      + '<div class="p-price"><div class="now">' + fmt(p.current) + '</div><div class="delta ' + dCls + '">' + arrow + ' ' + (p.note ? '规格待核对' : (d === 0 ? '持平' : (d < 0 ? '-' : '+') + fmt(Math.abs(d)) + '（' + (pct > 0 ? '+' : '') + pct.toFixed(1) + '%）')) + '</div></div>'
+      + '<div class="p-chart">' + sparkSVG(p, 130, 40) + '<div class="chart-cap">' + (p.real && p.hist.length < 2 ? '记录起点 · 每 12 小时更新' : '近 14 天 · 绿虚线 = 底价') + '</div></div>'
+      + '</div>';
+  }
+  document.getElementById("list").innerHTML = html || '<div style="text-align:center;color:#94a3b8;padding:40px 0;">这个分类下暂时没有配件</div>';
+
+  if (REAL_MODE) {
+    var bItem = null;
+    for (var bi = 0; bi < PARTS.length; bi++) { if (PARTS[bi].id === "cpu-mb" || PARTS[bi].cat === "CPU + 主板") bItem = PARTS[bi]; }
+    document.getElementById("bundle").innerHTML = '<div class="b-sub">当前只绑定了「CPU + 主板」套装链接' + (bItem && bItem.current ? '（当前套装价 <b>' + fmt(bItem.current) + '</b> · ' + esc(bItem.shop) + '）' : '') + '。<br>想比较「套装 vs 分开买」，还需要补充单买 CPU 和单买主板的两条京东链接；补充后这里会自动计算：套装价 vs（CPU 最低价 + 主板最低价）。</div>';
+  } else {
+    var sumSingle = BUNDLE.cpuPrice + BUNDLE.mbPrice;
+    var save = sumSingle - BUNDLE.bundlePrice;
+    var bRes = save > 0 ? '<div class="b-result green">套装省 ' + fmt(save) + ' · 推荐买套装</div>' : '<div class="b-result red">单买更省 ' + fmt(-save) + ' · 推荐分开买</div>';
+    document.getElementById("bundle").innerHTML =
+      '<div class="b-top"><div><div class="b-model">' + esc(BUNDLE.title) + '</div>'
+      + '<div class="b-sub">套装价 <b>' + fmt(BUNDLE.bundlePrice) + '</b>（' + esc(BUNDLE.bundleShop) + '）　|　分开买：CPU ' + fmt(BUNDLE.cpuPrice) + ' + 主板 ' + fmt(BUNDLE.mbPrice) + ' = <b>' + fmt(sumSingle) + '</b></div></div>'
+      + bRes + '</div>'
+      + '<div class="b-links"><a href="' + jdSearch(BUNDLE.keyword) + '" target="_blank" rel="noopener">查看套装 ↗</a><a href="' + jdSearch(BUNDLE.cpuName) + '" target="_blank" rel="noopener">查看单买 CPU ↗</a><a href="' + jdSearch(BUNDLE.mbName) + '" target="_blank" rel="noopener">查看单买主板 ↗</a></div>';
+  }
+}
+
+function setFilter(f, el) {
+  FILTER = f;
+  var chips = document.querySelectorAll(".chip");
+  for (var i = 0; i < chips.length; i++) chips[i].classList.remove("active");
+  if (el) el.classList.add("active");
+  render();
+}
+
+var CUR = null;
+function openDetail(id) {
+  var p = null;
+  for (var i = 0; i < PARTS.length; i++) if (PARTS[i].id === id) p = PARTS[i];
+  if (!p) return;
+  CUR = p;
+  var st = statusOf(p), rec = recOf(st, p);
+  document.getElementById("m-title").textContent = p.model;
+  document.getElementById("m-sub").textContent = p.cat + " · 平台：" + p.platform + (p.self ? "自营" : "第三方") + " · 店铺：" + p.shop;
+  if (p.note) { document.getElementById("m-sub").innerHTML += '<br><span style="color:#92400e;">⚠ ' + esc(p.note) + '</span>'; }
+  document.getElementById("m-img").src = thumbOf(p);
+  document.getElementById("m-img").alt = p.cat + (p.image ? " 商品图" : " 示意图");
+  document.getElementById("m-price").textContent = fmt(p.current);
+  document.getElementById("m-rec").innerHTML = '<span class="rec ' + rec.cls + '">' + rec.label + '</span>';
+  document.getElementById("m-target").value = p.target;
+  document.getElementById("m-svg").innerHTML = bigSVG(p);
+  document.getElementById("m-link").href = p.official_url || jdSearch(p.keyword);
+  document.getElementById("m-shop").textContent = "当前展示店铺：" + p.shop;
+  var rows = "";
+  for (var j = p.hist.length - 1; j >= Math.max(0, p.hist.length - 7); j--) {
+    var h = p.hist[j];
+    rows += "<tr><td>" + h.date + "</td><td>" + esc(p.platform) + "</td><td>" + esc(p.shop) + "</td><td><b>" + fmt(h.price) + "</b></td><td style='color:#16a34a'>在售</td><td><a href='" + (p.official_url || jdSearch(p.keyword)) + "' target='_blank' rel='noopener'>链接 ↗</a></td></tr>";
+  }
+  document.getElementById("m-hist").innerHTML = "<thead><tr><th>时间</th><th>平台</th><th>店铺</th><th>价格</th><th>状态</th><th>商品</th></tr></thead><tbody>" + rows + "</tbody>";
+  document.getElementById("modal").classList.add("show");
+  document.body.style.overflow = "hidden";
+  try { history.replaceState(null, "", "#part=" + p.id); } catch (e) {}
+}
+function closeDetail() {
+  document.getElementById("modal").classList.remove("show");
+  document.body.style.overflow = "";
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+}
+function saveTarget() {
+  if (!CUR) return;
+  var v = parseFloat(document.getElementById("m-target").value);
+  if (isNaN(v) || v <= 0) { alert("请输入正确的心理价"); return; }
+  CUR.target = Math.round(v * 100) / 100;
+  render();
+  openDetail(CUR.id);
+  closeBtnFlash();
+}
+function closeBtnFlash() { /* placeholder */ }
+function openFromHash() {
+  if (location.hash === "#import") { openImport(); return; }
+  if (location.hash.indexOf("#part=") !== 0) return;
+  var id = location.hash.slice(6);
+  for (var i = 0; i < PARTS.length; i++) if (PARTS[i].id === id) { openDetail(id); return; }
+}
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeDetail(); closeImport(); } });
+window.addEventListener("hashchange", openFromHash);
+
+loadRealData();
+initParts();
+render();
+openFromHash();
+</script>
+</body>
+</html>
