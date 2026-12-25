@@ -1,5 +1,5 @@
 window.PRICE_DATA = {
-  "updated_at": "2026-12-25 08:46",
+  "updated_at": "2026-12-25 20:44",
   "source": "京东商品详情页（未登录公开价，每 12 小时抓取）",
   "parts": [
     {
@@ -20,7 +20,7 @@ window.PRICE_DATA = {
       "image": "img/products/cpu-mb.jpg",
       "stock": 34,
       "original_price": 2139.0,
-      "updated_at": "2026-12-25 08:46",
+      "updated_at": "2026-12-25 20:44",
       "history": [
         {
           "t": "2026-12-22 22:56",
@@ -56,6 +56,10 @@ window.PRICE_DATA = {
         },
         {
           "t": "2026-12-25 08:46",
+          "price": 1749.0
+        },
+        {
+          "t": "2026-12-25 20:44",
           "price": 1749.0
         }
       ],
@@ -79,7 +83,7 @@ window.PRICE_DATA = {
       "image": "img/products/ram.jpg",
       "stock": 33,
       "original_price": 2399.0,
-      "updated_at": "2026-12-25 08:46",
+      "updated_at": "2026-12-25 20:44",
       "history": [
         {
           "t": "2026-12-22 22:56",
@@ -119,6 +123,10 @@ window.PRICE_DATA = {
         },
         {
           "t": "2026-12-25 08:46",
+          "price": 1239.0
+        },
+        {
+          "t": "2026-12-25 20:44",
           "price": 1239.0
         }
       ],
@@ -142,7 +150,7 @@ window.PRICE_DATA = {
       "image": "img/products/gpu.jpg",
       "stock": 33,
       "original_price": 5199.0,
-      "updated_at": "2026-12-25 08:46",
+      "updated_at": "2026-12-25 20:44",
       "history": [
         {
           "t": "2026-12-22 22:56",
@@ -182,6 +190,10 @@ window.PRICE_DATA = {
         },
         {
           "t": "2026-12-25 08:46",
+          "price": 3799.0
+        },
+        {
+          "t": "2026-12-25 20:44",
           "price": 3799.0
         }
       ],
@@ -205,7 +217,7 @@ window.PRICE_DATA = {
       "image": "img/products/ssd.jpg",
       "stock": 33,
       "original_price": 1385.88,
-      "updated_at": "2026-12-25 08:46",
+      "updated_at": "2026-12-25 20:44",
       "history": [
         {
           "t": "2026-12-22 22:56",
@@ -245,6 +257,10 @@ window.PRICE_DATA = {
         },
         {
           "t": "2026-12-25 08:46",
+          "price": 1032.94
+        },
+        {
+          "t": "2026-12-25 20:44",
           "price": 1032.94
         }
       ],
@@ -268,7 +284,7 @@ window.PRICE_DATA = {
       "image": "img/products/case.jpg",
       "stock": 33,
       "original_price": 139.0,
-      "updated_at": "2026-12-25 08:46",
+      "updated_at": "2026-12-25 20:44",
       "history": [
         {
           "t": "2026-12-22 22:56",
@@ -304,6 +320,10 @@ window.PRICE_DATA = {
         },
         {
           "t": "2026-12-25 08:46",
+          "price": 139.0
+        },
+        {
+          "t": "2026-12-25 20:44",
           "price": 139.0
         }
       ],
@@ -327,7 +347,7 @@ window.PRICE_DATA = {
       "image": "img/products/psu.jpg",
       "stock": 33,
       "original_price": 449.0,
-      "updated_at": "2026-12-25 08:46",
+      "updated_at": "2026-12-25 20:44",
       "history": [
         {
           "t": "2026-12-22 22:56",
@@ -367,6 +387,10 @@ window.PRICE_DATA = {
         },
         {
           "t": "2026-12-25 08:46",
+          "price": 349.0
+        },
+        {
+          "t": "2026-12-25 20:44",
           "price": 349.0
         }
       ],
@@ -390,7 +414,7 @@ window.PRICE_DATA = {
       "image": "img/products/cooler.jpg",
       "stock": 33,
       "original_price": 89.0,
-      "updated_at": "2026-12-25 08:46",
+      "updated_at": "2026-12-25 20:44",
       "history": [
         {
           "t": "2026-12-22 22:56",
@@ -430,6 +454,10 @@ window.PRICE_DATA = {
         },
         {
           "t": "2026-12-25 08:46",
+          "price": 89.0
+        },
+        {
+          "t": "2026-12-25 20:44",
           "price": 89.0
         }
       ],
@@ -453,7 +481,7 @@ window.PRICE_DATA = {
       "image": "img/products/fan.jpg",
       "stock": 33,
       "original_price": 39.0,
-      "updated_at": "2026-12-25 08:46",
+      "updated_at": "2026-12-25 20:44",
       "history": [
         {
           "t": "2026-12-22 22:56",
@@ -493,6 +521,10 @@ window.PRICE_DATA = {
         },
         {
           "t": "2026-12-25 08:46",
+          "price": 83.75
+        },
+        {
+          "t": "2026-12-25 20:44",
           "price": 83.75
         }
       ],
